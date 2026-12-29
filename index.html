@@ -23,18 +23,18 @@
 <div class="menubar" id="menubar">
   <div class="menu-item" data-menu="file">File
     <div class="menu-dropdown">
-        <div class="dropdown-item" data-action="new">New<span class="shortcut">Ctrl+N</span></div>
+        <div class="dropdown-item editor-only" data-action="new">New<span class="shortcut">Ctrl+N</span></div>
         <div class="dropdown-item" data-action="open">Open<span class="shortcut">Ctrl+O</span></div>
-        <div class="dropdown-item" data-action="save">Save<span class="shortcut">Ctrl+S</span></div>
-        <div class="dropdown-item" data-action="saveas">Save As</div>
+        <div class="dropdown-item editor-only" data-action="save">Save<span class="shortcut">Ctrl+S</span></div>
+        <div class="dropdown-item editor-only" data-action="saveas">Save As</div>
         <div class="dropdown-sep"></div>
-        <div class="dropdown-item" data-action="close">Close</div>
+        <div class="dropdown-item editor-only" data-action="close">Close</div>
         <div class="dropdown-item" data-action="export">Export PDF</div>
         <div class="dropdown-sep"></div>
         <div class="dropdown-item" data-action="exit">Exit<span class="shortcut">Alt+F4</span></div>
     </div>
   </div>
-  <div class="menu-item" data-menu="edit">Edit
+  <div class="menu-item editor-only" data-menu="edit">Edit
     <div class="menu-dropdown">
       <div class="dropdown-item" data-action="undo">Undo<span class="shortcut">Ctrl+Z</span></div>
       <div class="dropdown-item" data-action="redo">Redo<span class="shortcut">Ctrl+Y</span></div>
@@ -45,6 +45,8 @@
       <div class="dropdown-item" data-action="zoom-in">Zoom In<span class="shortcut">Ctrl+=</span></div>
       <div class="dropdown-item" data-action="zoom-out">Zoom Out<span class="shortcut">Ctrl+-</span></div>
       <div class="dropdown-item" data-action="zoom-reset">Reset Zoom<span class="shortcut">Ctrl+0</span></div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item" data-action="mode">Viewer Mode<span class="shortcut" id="modeCheck"></span></div>
     </div>
   </div>
   <div class="menu-item" data-menu="theme">Theme
@@ -65,7 +67,11 @@
 <!-- Main Area -->
 <div class="main-area">
   <div class="pane editor-pane">
-    <div class="pane-label">Markdown</div>
+    <div class="editor-header">
+      <span class="pane-label">Markdown</span>
+      <span class="pane-file-name" id="paneFileName">Untitled</span>
+      <span></span>
+    </div>
     <div class="toolbar" id="toolbar">
       <button data-insert="# " title="Heading 1">H&#8321;</button>
       <button data-insert="## " title="Heading 2">H&#8322;</button>

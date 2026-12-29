@@ -21,6 +21,8 @@ pub struct Config {
     pub window_state: Option<String>,
     /// 编辑区宽度百分比（分隔条位置），重启后恢复
     pub pane_ratio: Option<f64>,
+    /// 纯阅读模式：true = viewer（隐藏编辑界面），None/false = 全功能。重启保持
+    pub viewer_mode: Option<bool>,
 }
 
 /// 配置文件位置：exe 自身目录下存在 config.json 时优先使用它（便携模式，读写同地），

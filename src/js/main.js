@@ -13,6 +13,7 @@ import * as Menu from './menu.js';
 import * as StatusBar from './statusbar.js';
 import * as Shortcuts from './shortcuts.js';
 import * as FileOps from './file-ops.js';
+import * as Mode from './mode.js';
 import { resolveHtmlImages, inlineImages } from './image-loader.js';
 import { marked } from 'marked';
 
@@ -75,8 +76,9 @@ function initTauriActions() {
       async save() {
         const file = FileOps.getCurrentFile();
         if (file) {
-          await invoke('write_file', { path: file, content: Editor.getContent() });
+          await invoke('write_file', { path: file, content: FileOps.getSaveContent() });
           FileOps.markSaved();
+          FileOps.refreshTitle(); // 清除标题上的 ● 未保存标记
           await Config.set('last_file', file);
           return true;
         }
@@ -87,12 +89,13 @@ function initTauriActions() {
           ? FileOps.getCurrentFile().split(/[/\\]/).pop()
           : 'untitled.md';
         const path = await invoke('save_file_dialog', {
-          content: Editor.getContent(),
+          content: FileOps.getSaveContent(),
           suggestedName: name,
         });
         if (path) {
           FileOps.setCurrentFile(path);
           FileOps.markSaved();
+          FileOps.refreshTitle();
           await Config.set('last_file', path);
         }
         return !!path;
@@ -299,6 +302,9 @@ async function bootInner() {
   await Theme.init();
   await Zoom.init();
 
+  // 恢复全功能 / 纯阅读模式
+  Mode.init();
+
   // 初始化文件操作
   fileActions = initTauriActions();
 
@@ -312,13 +318,14 @@ async function bootInner() {
     exportPdf: () => fileActions.exportPdf(),
     exitApp: () => fileActions.exitApp(),
     showAbout: () => fileActions.showAbout(),
+    toggleMode: () => Mode.toggle(),
   });
 
   // 初始化快捷键
   Shortcuts.init({
-    new: () => fileActions.newFile(),
+    new: () => { if (!Mode.isViewer()) fileActions.newFile(); },
     open: () => fileActions.open(),
-    save: () => fileActions.save(),
+    save: () => { if (!Mode.isViewer()) fileActions.save(); },
   });
 
   // 初始化工具栏
@@ -413,6 +420,7 @@ async function bootInner() {
     Editor.setContent(DEMO_CONTENT);
     Preview.update(DEMO_CONTENT).catch(() => {});
     FileOps.markSaved();
+    FileOps.refreshTitle(); // 同步原生标题栏为 Untitled
   }
 
   // 监听第二实例传来的文件路径（双击 .md 文件）

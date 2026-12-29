@@ -48,6 +48,9 @@ export function init(actions) {
         case 'export':
           if (actions.exportPdf) await actions.exportPdf();
           break;
+        case 'mode':
+          if (actions.toggleMode) await actions.toggleMode();
+          break;
         case 'exit':
           if (actions.exitApp) await actions.exitApp();
           break;
